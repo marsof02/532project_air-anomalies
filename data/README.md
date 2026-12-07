@@ -2,17 +2,16 @@
 
 | Folder | In git? | Contents |
 |---|---|---|
-| `sample/` | Yes | Small synthetic file for testing (`scripts/make_sample_data.py`) |
-| `raw/` | No | PurpleAir downloads: `sensors.csv` + one `sensor_<index>.csv` per sensor (A and B channels) |
+| `raw/` | No | PurpleAir downloads: `sensors.csv` + one `sensor_<index>_<start>.csv` per sensor and date range (A and B channels) |
 | `processed/` | No | Cleaned `readings.csv` fed to the producer |
 
 ## Dataset
 
 - **Source:** PurpleAir outdoor sensors, via the PurpleAir API
 - **Area:** Boston metro (lat 42.20–42.50, lon −71.30 to −70.90)
-- **Period:** June 1 – July 1, 2023 (UTC). Includes the Canadian wildfire smoke episode, so there are real PM2.5 spikes
+- **Period:** June 1 – September 1, 2023 (UTC). Includes the Canadian wildfire smoke episode, so there are real PM2.5 spikes
 - **Resolution:** 10-minute averages of PM2.5 from both of the sensor's channels (A and B)
-- **Sensors:** 15 that were online for the whole period
+- **Sensors:** 15 chosen; 9 had usable data for June, and only those 9 were downloaded for July–August
 
 ## Recreate it
 
@@ -22,7 +21,9 @@ Needs a PurpleAir API read key (free at develop.purpleair.com; new accounts get 
 echo "PURPLEAIR_API_KEY=your-key" > .env           # your READ key; .env is git-ignored
 python data_prep/find_sensors.py                  # -> data/raw/sensors.csv
 python data_prep/fetch_purpleair.py --estimate    # check the cost first
-python data_prep/fetch_purpleair.py               # -> data/raw/sensor_<index>.csv
+python data_prep/fetch_purpleair.py               # June -> data/raw/sensor_<index>_2023-06-01.csv
+python data_prep/fetch_purpleair.py --start 2023-07-01 --end 2023-09-01 \
+    --sensors 3642,26219,28273,29389,34953,37663,51347,63569,63573   # July-August
 python data_prep/clean_data.py                    # -> data/processed/readings.csv
 ```
 

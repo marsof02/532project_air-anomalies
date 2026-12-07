@@ -4,8 +4,10 @@ Check that a producer run arrived in Kafka complete and in order.
 
 For every sensor, `seq` must be 0, 1, 2, ... with no gaps (nothing dropped),
 no repeats (nothing duplicated), and all in one partition (keying works).
+It also prints how the messages were spread over the partitions, which is what
+limits how much parallelism the Flink side can use.
 
-    python producer/replay_producer.py --file data/sample/sample_readings.csv --rate 500 --stats-out run.json
+    python producer/replay_producer.py --file data/processed/readings.csv --rate 500 --stats-out run.json
     python producer/verify_topic.py --stats run.json
 """
 import argparse
@@ -13,7 +15,7 @@ import json
 import sys
 import time
 import uuid
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 
 def check(messages):
@@ -70,8 +72,11 @@ def main(argv=None):
     if len(messages) != stats["sent"]:
         problems.append(f"producer sent {stats['sent']} messages but {len(messages)} arrived")
 
+    per_partition = Counter(p for p, _ in messages)
     print(f"{len(messages)} messages, {len({m['sensor_id'] for _, m in messages})} sensors, "
-          f"{len({p for p, _ in messages})} partitions used")
+          f"{len(per_partition)} partitions used")
+    print("  messages per partition: "
+          + ", ".join(f"p{p}={n:,}" for p, n in sorted(per_partition.items())))
     for problem in problems:
         print("  " + problem)
     print("FAIL" if problems else "PASS: nothing dropped, every sensor in order and in one partition")

@@ -6,7 +6,10 @@ Reads the cleaned CSV (already in time order) and sends each row to Kafka as
 JSON at a fixed rate, as if the readings were arriving live.
 
 - Key = sensor_id, so all readings from one sensor go to the same partition
-  and stay in order.
+  and stay in order. With only 9 sensors, Kafka's default hashing leaves some
+  partitions empty, which caps Flink's useful parallelism; --spread-sensors
+  spreads the sensors evenly over the partitions instead (each sensor still
+  goes to exactly one partition, so order per sensor is unchanged).
 - Each message gets `seq` (0, 1, 2, ... per sensor) so we can check for drops,
   and `produce_ts_ms` (send time) so we can measure latency.
 - Message i is sent at start + i / rate, so small delays don't add up and the
@@ -14,8 +17,8 @@ JSON at a fixed rate, as if the readings were arriving live.
 
 Examples:
   python producer/replay_producer.py --file data/processed/readings.csv --preset medium
-  python producer/replay_producer.py --file data/sample/sample_readings.csv --rate 50 --limit 500
-  python producer/replay_producer.py --file data/sample/sample_readings.csv --limit 5 --dry-run
+  python producer/replay_producer.py --file data/processed/readings.csv --rate 50 --limit 500
+  python producer/replay_producer.py --file data/processed/readings.csv --limit 5 --dry-run
 """
 import argparse
 import csv
@@ -34,6 +37,8 @@ def parse_args(argv=None):
     p.add_argument("--limit", type=int, default=0, help="Stop after N messages (0 = whole file)")
     p.add_argument("--loop", action="store_true", help="Start the file again when it ends")
     p.add_argument("--topic", default="aq-readings")
+    p.add_argument("--spread-sensors", type=int, metavar="N",
+                   help="Spread sensors evenly over N partitions instead of hashing the key")
     p.add_argument("--bootstrap", default="localhost:9094")
     p.add_argument("--rate-log", help="CSV file to save how many messages went out each second")
     p.add_argument("--stats-out", help="JSON file to save the run summary")
@@ -54,6 +59,12 @@ def read_rows(path):
             "latitude": float(r["latitude"]) if r.get("latitude") else None,
             "longitude": float(r["longitude"]) if r.get("longitude") else None,
         } for r in csv.DictReader(f)]
+
+
+def sensor_partitions(rows, n_partitions):
+    """Give each sensor its own partition, spread evenly: {sensor_id: partition}."""
+    sensors = sorted({row["sensor_id"] for row in rows})
+    return {s: i % n_partitions for i, s in enumerate(sensors)}
 
 
 def make_messages(rows, limit=0, loop=False):
@@ -99,12 +110,13 @@ def main(argv=None):
     rows = read_rows(args.file)
     run_id = int(time.time() * 1000)        # lets verify_topic.py pick out this run
     errors = []
+    partition_of = sensor_partitions(rows, args.spread_sensors) if args.spread_sensors else {}
 
     if args.dry_run:
         producer = None
 
         def send(key, value):
-            print(f"key={key} value={value}")
+            print(f"key={key} partition={partition_of.get(key, 'by key hash')} value={value}")
     else:
         from confluent_kafka import Producer
         producer = Producer({
@@ -118,9 +130,11 @@ def main(argv=None):
                 errors.append(err)
 
         def send(key, value):
+            extra = {"partition": partition_of[key]} if partition_of else {}
             while True:
                 try:
-                    producer.produce(args.topic, key=key, value=value, on_delivery=on_delivery)
+                    producer.produce(args.topic, key=key, value=value,
+                                     on_delivery=on_delivery, **extra)
                     break
                 except BufferError:         # local queue is full: wait for it to drain
                     producer.poll(0.05)

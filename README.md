@@ -19,8 +19,7 @@ CSV of readings ──> replay_producer.py ──> Kafka topic: aq-readings ─�
 │   ├── Dockerfile          Flink 1.18 + PyFlink + Kafka connector
 │   └── jobs/               Flink streaming jobs                      (Partner 2)
 ├── analysis/               Measurements, experiments, charts         (Partner 1)
-├── data/                   Data schema + small sample (real data is git-ignored)
-└── scripts/                Helper scripts
+└── data/                   Data notes (the downloaded data itself is git-ignored)
 ```
 
 ## Prerequisites
@@ -47,8 +46,8 @@ pip install -r producer/requirements.txt
 # 4. Start the Flink smoke-test job (reads Kafka and prints)
 docker compose exec jobmanager flink run -d -py /opt/flink/jobs/smoke_test.py
 
-# 5. Send test data
-python producer/replay_producer.py --file data/sample/sample_readings.csv --rate 50 --limit 500
+# 5. Send some real readings (download and clean them first, see data/README.md)
+python producer/replay_producer.py --file data/processed/readings.csv --rate 50 --limit 500
 
 # 6. Confirm Flink received it
 docker compose logs --tail 20 taskmanager
@@ -89,15 +88,14 @@ The value is JSON:
 ```bash
 # experiment rates: low = 500, medium = 2,000, high = 8,000 messages/second
 python producer/replay_producer.py --file data/processed/readings.csv --preset high --limit 80000 --loop \
-    --rate-log results/raw/high_rate.csv --stats-out results/raw/high.json
+    --spread-sensors 4 --rate-log analysis/results/high_rate.csv --stats-out analysis/results/high.json
 
 # check that run: prints PASS or FAIL
-python producer/verify_topic.py --stats results/raw/high.json
+python producer/verify_topic.py --stats analysis/results/high.json
 ```
 
-Other options: `--rate N` for any rate (0 = as fast as possible), `--dry-run` to print messages
-instead of sending. `--rate-log` saves how many messages went out each second, so you can
-compare the actual rate to the target.
+Other options: `--rate N` for any rate (0 = as fast as possible), `--spread-sensors N` to use
+all N partitions (see below), `--dry-run` to print messages instead of sending.
 
 ### Tests
 
@@ -107,23 +105,38 @@ python -m unittest discover tests
 
 These cover the cleaning rules, sensor-ID keys and sequence numbers, the rate presets, rate
 accuracy, and the drop/order checker. If Kafka is running (`docker compose up -d kafka kafka-init`),
-one more test sends the sample file through Kafka and checks it arrives complete and in order.
+and `data/processed/readings.csv` exists, one more test sends real readings through Kafka and
+checks they arrive complete and in order. The unit tests use a few hand-written rows (for example,
+a negative PM2.5 value) to check each cleaning rule; there is no generated dataset.
+
+### Spreading sensors over partitions
+
+Only 9 sensors survived cleaning. Kafka hashes the key to pick a partition, and with so few
+keys that leaves partitions empty: in our runs all 9 sensors landed on just 2 of the 4
+partitions, with 67% of the messages on one of them. Flink's parallelism is capped by the
+number of partitions that actually carry data, so that would limit the parallelism experiment
+to 2. `--spread-sensors 4` assigns the sensors evenly across the 4 partitions instead. Each
+sensor still goes to exactly one partition, so per-sensor order is unchanged.
 
 ### Results so far
 
-10-second runs per preset with 15 sensors of synthetic data, on a Linux machine with this
-Compose setup (4 partitions). Re-run these on the machine used for the final experiments.
+15-second runs per preset over the real data (9 sensors, Jun–Aug 2023), on a Linux machine
+with this Compose setup and `--spread-sensors 4`. Re-run these on the machine used for the
+final experiments.
 
-| Preset | Target (msg/s) | Actual (msg/s) | Messages | Drop/order check |
-|---|---|---|---|---|
-| low | 500 | 500.1 | 5,000 | PASS |
-| medium | 2,000 | 2,000.1 | 20,000 | PASS |
-| high | 8,000 | 8,000.0 | 80,000 | PASS |
+| Preset | Target (msg/s) | Actual (msg/s) | Messages | Partitions used | Drop/order check |
+|---|---|---|---|---|---|
+| low | 500 | 500.1 | 7,500 | 4 of 4 | PASS |
+| medium | 2,000 | 2,000.1 | 30,000 | 4 of 4 | PASS |
+| high | 8,000 | 8,000.0 | 120,000 | 4 of 4 | PASS |
+
+Every run sent all its messages with none failed, and the checker found no drops, no
+duplicates and no reordering.
 
 ## Experiment knobs
 
 - **Input rate:** the producer's `--preset low|medium|high`, or `--rate`
-- **Kafka partitions:** `INPUT_PARTITIONS=8 docker compose up -d` (default 4; run `docker compose down -v` first if you want fewer partitions)
+- **Kafka partitions:** `INPUT_PARTITIONS=8 docker compose up -d` (default 4; run `docker compose down -v` first if you want fewer partitions). Pass the same number to the producer's `--spread-sensors` so every partition gets data
 - **Flink parallelism:** `flink run -p 4 ...` (the TaskManager has 4 slots; raise `taskmanager.numberOfTaskSlots` in `docker-compose.yml` to go higher)
 
 ## Team Git workflow

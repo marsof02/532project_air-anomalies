@@ -1,4 +1,5 @@
-# Analysis (Partner 1)
+# Analysis 
+
 Throughput/latency measurement scripts, experiment results, and charts go here.
 
 The producer can write a run summary for each experiment:
@@ -9,6 +10,6 @@ python producer/replay_producer.py --file data/processed/readings.csv --preset m
 ```
 
 `--rate-log` saves how many messages went out each second (`second, messages_sent, target_rate`),
-for an actual-vs-target rate chart.
+for comparing the actual rate to the target.
 
 Every message includes `produce_ts_ms`, so end-to-end latency = (time Flink emits the result) − `produce_ts_ms`.

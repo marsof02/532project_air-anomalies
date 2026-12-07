@@ -5,6 +5,7 @@ Tests for the replay producer and the topic checker. No Kafka needed.
 """
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -14,7 +15,6 @@ sys.path.insert(0, str(ROOT / "producer"))
 from replay_producer import PRESETS, make_messages, parse_args, read_rows, replay  # noqa: E402
 from verify_topic import check                                                    # noqa: E402
 
-SAMPLE = ROOT / "data" / "sample" / "sample_readings.csv"
 
 
 def rows(n_sensors=3, per_sensor=4):
@@ -48,10 +48,17 @@ class TestProducer(unittest.TestCase):
         self.assertEqual(parse_args(["--file", "x", "--preset", "high"]).rate, PRESETS["high"])
         self.assertEqual(parse_args(["--file", "x"]).rate, 100)
 
-    def test_reads_sample_file(self):
-        data = read_rows(SAMPLE)
-        self.assertEqual(len(data), 2500)
-        self.assertIsNotNone(data[0]["latitude"])
+    def test_read_rows(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "readings.csv"
+            path.write_text("sensor_id,event_time,pm25,latitude,longitude\n"
+                            "pa_3642,2023-06-01T00:00:00Z,9.42,42.38,-71.10\n"
+                            "pa_11626,2023-06-01T00:00:00Z,7.5,,\n")
+            data = read_rows(path)
+        self.assertEqual(len(data), 2)
+        self.assertEqual(data[0]["pm25"], 9.42)
+        self.assertEqual(data[0]["latitude"], 42.38)
+        self.assertIsNone(data[1]["latitude"])
 
 
 class TestCheck(unittest.TestCase):

@@ -2,7 +2,8 @@
 """
 Clean the raw sensor files into one time-ordered file for the producer.
 
-Reads   data/raw/sensor_<index>.csv   (time_stamp, pm2.5_atm_a, pm2.5_atm_b)
+Reads   data/raw/sensor_<index>_<start>.csv   (time_stamp, pm2.5_atm_a, pm2.5_atm_b)
+        (all date ranges for a sensor are combined)
         data/raw/sensors.csv          (sensor locations)
 Writes  data/processed/readings.csv   (sensor_id, event_time, pm25, latitude, longitude)
 
@@ -79,12 +80,14 @@ def clean(raw_dir, out_path, min_coverage=0.5):
         raise SystemExit(f"No sensor_*.csv files in {raw_dir}. Run data_prep/fetch_purpleair.py first.")
     locations = load_locations(raw_dir / "sensors.csv")
 
-    sensors = {}
+    sensors, dropped = {}, {}
     for path in files:
-        index = path.stem.split("_", 1)[1]
-        readings, dropped = load_sensor_file(path)
-        sensors[index] = readings
-        print(f"pa_{index}: kept {len(readings)} rows, dropped {dropped}")
+        index = path.stem.split("_")[1]          # sensor_<index>_<start>.csv
+        readings, n_dropped = load_sensor_file(path)
+        sensors.setdefault(index, {}).update(readings)   # combine date ranges
+        dropped[index] = dropped.get(index, 0) + n_dropped
+    for index in sorted(sensors, key=int):
+        print(f"pa_{index}: kept {len(sensors[index])} rows, dropped {dropped[index]}")
 
     best = max(len(r) for r in sensors.values()) or 1
     rows = []

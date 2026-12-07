@@ -27,8 +27,9 @@ pip install -q -r producer/requirements.txt
 echo "==> Submitting Flink smoke-test job..."
 docker compose exec -T jobmanager flink run -d -py /opt/flink/jobs/smoke_test.py
 
-echo "==> Sending 200 sample readings..."
-python producer/replay_producer.py --file data/sample/sample_readings.csv --rate 50 --limit 200
+echo "==> Sending 200 real readings..."
+[ -f data/processed/readings.csv ] || { echo "data/processed/readings.csv not found. Download and clean the data first (see data/README.md)."; exit 1; }
+python producer/replay_producer.py --file data/processed/readings.csv --rate 50 --limit 200
 
 echo "==> Waiting for Flink to print them..."
 sleep 10
@@ -36,5 +37,5 @@ echo "Last lines from the Flink worker:"
 docker compose logs --tail 5 taskmanager
 
 echo
-echo "Done. If you see readings like '+I[sensor_001, ...]' above, the pipeline works."
+echo "Done. If you see readings like '+I[pa_3642, ...]' above, the pipeline works."
 echo "Flink dashboard: http://localhost:8081   Kafka UI: http://localhost:8080"

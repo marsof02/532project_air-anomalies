@@ -19,7 +19,7 @@ t_env.execute_sql("""
         sensor_id      STRING,     -- also the Kafka message key
         event_time     STRING,     -- ISO-8601 UTC, e.g. 2025-01-01T00:00:00Z
         pm25           DOUBLE,     -- PM2.5 in ug/m3 (average of channels A and B)
-        latitude       DOUBLE,     -- may be null for synthetic data
+        latitude       DOUBLE,     -- may be null if a sensor has no location
         longitude      DOUBLE,
         seq            BIGINT,     -- per-sensor sequence number 0,1,2,... within a producer run
         run_id         BIGINT,     -- identifies the producer run
