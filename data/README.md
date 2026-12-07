@@ -2,7 +2,6 @@
 
 | Folder | In git? | Contents |
 |---|---|---|
-| `sample/` | Yes | Small synthetic file for testing (`scripts/make_sample_data.py`) |
 | `raw/` | No | PurpleAir downloads: `sensors.csv` + one file per sensor per period |
 | `processed/` | No | Cleaned `readings.csv` fed to the producer |
 | `sensors_used.csv` | Yes | The 9 sensors in the final dataset, with coordinates |
@@ -11,7 +10,7 @@ The downloaded data is not in the repo (Gradescope caps uploads at 100 MB). The 
 
 ## Dataset
 
-- **Source:** PurpleAir outdoor sensors, via the PurpleAir API (retrieved `[date]`)
+- **Source:** PurpleAir outdoor sensors, via the PurpleAir API 
 - **Area:** Boston metro (lat 42.20–42.50, lon −71.30 to −70.90)
 - **Period:** June 1 – August 31, 2023 (UTC). Includes the Canadian wildfire smoke episode, so there are real PM2.5 spikes
 - **Resolution:** 10-minute averages from both of the sensor's channels (`pm2.5_atm_a` and `pm2.5_atm_b`), averaged into one `pm25` value
