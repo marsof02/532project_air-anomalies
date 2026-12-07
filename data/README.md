@@ -1,10 +1,3 @@
-# Data
-
-| Folder | In git? | Contents |
-|---|---|---|
-| `raw/` | No | PurpleAir downloads: `sensors.csv` + one `sensor_<index>_<start>.csv` per sensor and date range (A and B channels) |
-| `processed/` | No | Cleaned `readings.csv` fed to the producer |
-
 ## Dataset
 
 - **Source:** PurpleAir outdoor sensors, via the PurpleAir API

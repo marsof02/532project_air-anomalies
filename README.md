@@ -166,9 +166,9 @@ duplicates and no reordering.
 
 We used Claude (Anthropic) as a coding assistant to do the following:
 
-- organize the project files and folders
+- set up annd organize project files and folders
 - write code comments that explain what each part does and how to run it
-- come up with and write test cases
+- write test cases
 - write the Docker Compose file and `setup.sh`
 - organize and format this README
 
