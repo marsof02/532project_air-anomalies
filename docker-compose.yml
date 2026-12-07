@@ -1,0 +1,114 @@
+# Real-Time Air Quality Anomaly Detection — local dev environment
+#
+# Services:
+#   kafka       Single-node Kafka broker (KRaft mode, no ZooKeeper)
+#   kafka-init  One-shot container that creates the topics, then exits
+#   kafka-ui    Web UI for browsing topics/messages   -> http://localhost:8080
+#   jobmanager  Flink JobManager + web dashboard      -> http://localhost:8081
+#   taskmanager Flink TaskManager (worker)
+#
+# Start everything:   docker compose up -d --build
+# Stop everything:    docker compose down
+# Reset Kafka data:   docker compose down -v
+#
+# Change the number of input-topic partitions (for parallelism experiments):
+#   INPUT_PARTITIONS=8 docker compose up -d
+# (Partition count can only grow on an existing topic; use `down -v` to shrink.)
+
+services:
+  kafka:
+    image: apache/kafka:3.7.0
+    hostname: kafka
+    container_name: kafka
+    ports:
+      - "9094:9094"   # for clients on your laptop (e.g. the replay producer)
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      # PLAINTEXT = traffic inside Docker (Flink -> kafka:9092)
+      # EXTERNAL  = traffic from your laptop (producer -> localhost:9094)
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"   # topics are created by kafka-init
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+
+  kafka-init:
+    image: apache/kafka:3.7.0
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        KT=/opt/kafka/bin/kafka-topics.sh
+        $$KT --bootstrap-server kafka:9092 --create --if-not-exists --topic aq-readings  --partitions ${INPUT_PARTITIONS:-4} --replication-factor 1
+        $$KT --bootstrap-server kafka:9092 --create --if-not-exists --topic aq-anomalies --partitions ${INPUT_PARTITIONS:-4} --replication-factor 1
+        echo "Topics:"
+        $$KT --bootstrap-server kafka:9092 --describe
+    restart: "no"
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+
+  jobmanager:
+    build: ./flink
+    image: aq-flink:1.18
+    container_name: jobmanager
+    hostname: jobmanager
+    command: jobmanager
+    ports:
+      - "8081:8081"   # Flink web dashboard
+    volumes:
+      - ./flink/jobs:/opt/flink/jobs   # edit jobs on your laptop, run them in the container
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        parallelism.default: 2
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+  taskmanager:
+    image: aq-flink:1.18
+    container_name: taskmanager
+    command: taskmanager
+    volumes:
+      - ./flink/jobs:/opt/flink/jobs
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 4
+        parallelism.default: 2
+    depends_on:
+      - jobmanager
+
+volumes:
+  kafka-data:

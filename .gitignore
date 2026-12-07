@@ -1,0 +1,23 @@
+data/raw/
+data/processed/
+*.parquet
+*.zip
+
+# Experiment output (commit the final charts/CSVs on purpose if needed)
+results/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets (PurpleAir API key etc.)
+.env
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
