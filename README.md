@@ -145,9 +145,9 @@ Compose setup (4 partitions). Re-run these on the machine used for the final exp
 
 | Role | Owner |
 |---|---|
-| Performance evaluation & analysis | Partner 1 |
-| Flink stream processing | Partner 2 |
-| Data ingestion, Kafka, Docker environment | Partner 3 |
+| Performance evaluation & analysis | Shivansh |
+| Flink stream processing | Maria |
+| Data ingestion, Kafka, Docker environment | Tisya|
 
 ## AI use
 
