@@ -179,12 +179,15 @@ on hardware.
 
 ## AI use
 
-We used Claude (Anthropic) as a coding assistant to do the following:
+Claude (Anthropic) was used as a coding assistant to do the following:
 
-- set up annd organize project files and folders
-- write code comments that explain what each part does and how to run it
-- write test cases
-- write the Docker Compose file and `setup.sh`
-- organize and format this README
+- Setting up and organizing the project files and directory structure.
+- Assisting with PurpleAir API requests and historical data retrieval.
+- Refining data preprocessing and cleaning scripts.
+- Debugging implementation and configuration issues.
+- Developing unit tests and message correctness verification scripts.
+- Creating performance experiment scripts, results tables, and visualizations.
+- Improving code readability.
+- Drafting and revising README documentation.
 
-Everything it produced was reviewed, ran, tested, and verified.  
+Everything produced was reviewed, ran, tested, and verified.  
