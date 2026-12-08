@@ -86,7 +86,9 @@ services:
       - "8081:8081"   # Flink web dashboard
     volumes:
       - ./flink/jobs:/opt/flink/jobs   # edit jobs on your laptop, run them in the container
+      - ./flink/java/target:/opt/flink/java-jars:ro
     environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - |
         FLINK_PROPERTIES=
         jobmanager.rpc.address: jobmanager
@@ -96,12 +98,14 @@ services:
         condition: service_healthy
 
   taskmanager:
+    build: ./flink
     image: aq-flink:1.18
     container_name: taskmanager
     command: taskmanager
     volumes:
       - ./flink/jobs:/opt/flink/jobs
     environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - |
         FLINK_PROPERTIES=
         jobmanager.rpc.address: jobmanager

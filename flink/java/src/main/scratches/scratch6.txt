@@ -1,0 +1,360 @@
+ Sensor: UIC-PERRO-I2
+/usr/lib/jvm/java-21-openjdk-arm64/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -javaagent:/snap/intellij-idea/173/plugins/java/lib/idea_rt.jar=42877 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /home/mar/shared/pa_flink/frauddetection/target/classes:/home/mar/.m2/repository/org/apache/flink/flink-walkthrough-common/1.17.2/flink-walkthrough-common-1.17.2.jar:/home/mar/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/home/mar/.m2/repository/com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar:/home/mar/.m2/repository/org/apache/flink/flink-streaming-java/1.17.2/flink-streaming-java-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-core/1.17.2/flink-core-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-annotations/1.17.2/flink-annotations-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-metrics-core/1.17.2/flink-metrics-core-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-asm-9/9.3-16.1/flink-shaded-asm-9-9.3-16.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-jackson/2.13.4-16.1/flink-shaded-jackson-2.13.4-16.1.jar:/home/mar/.m2/repository/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/mar/.m2/repository/org/apache/commons/commons-text/1.10.0/commons-text-1.10.0.jar:/home/mar/.m2/repository/com/esotericsoftware/kryo/kryo/2.24.0/kryo-2.24.0.jar:/home/mar/.m2/repository/com/esotericsoftware/minlog/minlog/1.2/minlog-1.2.jar:/home/mar/.m2/repository/org/objenesis/objenesis/2.1/objenesis-2.1.jar:/home/mar/.m2/repository/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar:/home/mar/.m2/repository/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/mar/.m2/repository/org/apache/flink/flink-file-sink-common/1.17.2/flink-file-sink-common-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-runtime/1.17.2/flink-runtime-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-rpc-core/1.17.2/flink-rpc-core-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-rpc-akka-loader/1.17.2/flink-rpc-akka-loader-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-queryable-state-client-java/1.17.2/flink-queryable-state-client-java-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-hadoop-fs/1.17.2/flink-hadoop-fs-1.17.2.jar:/home/mar/.m2/repository/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-netty/4.1.82.Final-16.1/flink-shaded-netty-4.1.82.Final-16.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-zookeeper-3/3.7.1-16.1/flink-shaded-zookeeper-3-3.7.1-16.1.jar:/home/mar/.m2/repository/org/javassist/javassist/3.24.0-GA/javassist-3.24.0-GA.jar:/home/mar/.m2/repository/org/xerial/snappy/snappy-java/1.1.10.4/snappy-java-1.1.10.4.jar:/home/mar/.m2/repository/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-force-shading/16.1/flink-shaded-force-shading-16.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-java/1.17.2/flink-java-1.17.2.jar:/home/mar/.m2/repository/com/twitter/chill-java/0.7.6/chill-java-0.7.6.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-guava/30.1.1-jre-16.1/flink-shaded-guava-30.1.1-jre-16.1.jar:/home/mar/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-clients/1.17.2/flink-clients-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-optimizer/1.17.2/flink-optimizer-1.17.2.jar:/home/mar/.m2/repository/commons-cli/commons-cli/1.5.0/commons-cli-1.5.0.jar:/home/mar/.m2/repository/org/apache/logging/log4j/log4j-slf4j-impl/2.17.1/log4j-slf4j-impl-2.17.1.jar:/home/mar/.m2/repository/org/apache/logging/log4j/log4j-api/2.17.1/log4j-api-2.17.1.jar:/home/mar/.m2/repository/org/apache/logging/log4j/log4j-core/2.17.1/log4j-core-2.17.1.jar pm25report.ReadingFunctionJob
+22:40:51,884 WARN  org.apache.flink.runtime.security.token.DefaultDelegationTokenManager [] - No tokens obtained so skipping notifications
+22:40:52,513 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils          [] - Log file environment variable 'log.file' is not set.
+22:40:52,513 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils          [] - JobManager log files are unavailable in the web dashboard. Log file location not found in environment variable 'log.file' or configuration key 'web.log.path'.
+22:40:52,837 WARN  org.apache.flink.runtime.security.token.DefaultDelegationTokenManager [] - No tokens obtained so skipping notifications
+22:40:52,837 WARN  org.apache.flink.runtime.security.token.DefaultDelegationTokenManager [] - Tokens update task not started because either no tokens obtained or none of the tokens specified its renewal date
+22:40:53,892 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793491800000, change=-3.200000000000003}
+22:40:53,994 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793492400000, change=-4.099999999999994}
+22:40:54,094 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793493000000, change=-3.700000000000003}
+22:40:54,193 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793490000000, windowEnd=1793491800000, average=62.0, maximum=62.0}
+22:40:54,194 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793493600000, change=-3.1000000000000014}
+22:40:54,194 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793490000000, windowEnd=1793491800000, average=62.0, maximum=62.0}
+22:40:54,294 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793494200000, change=-3.299999999999997}
+22:40:54,294 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793490600000, windowEnd=1793492400000, average=60.4, maximum=62.0}
+22:40:54,295 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793490600000, windowEnd=1793492400000, average=60.4, maximum=62.0}
+22:40:54,295 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793491200000, windowEnd=1793493000000, average=58.5, maximum=62.0}
+22:40:54,295 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793491200000, windowEnd=1793493000000, average=58.5, maximum=62.0}
+22:40:54,396 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793494800000, change=119.20000000000002}
+22:40:54,496 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793491800000, windowEnd=1793493600000, average=54.833333333333336, maximum=58.8}
+22:40:54,496 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793491800000, windowEnd=1793493600000, average=54.833333333333336, maximum=58.8}
+22:40:54,497 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793495400000, change=156.7}
+22:40:54,497 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793492400000, windowEnd=1793494200000, average=51.199999999999996, maximum=54.7}
+22:40:54,497 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793492400000, windowEnd=1793494200000, average=51.199999999999996, maximum=54.7}
+22:40:54,597 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793496000000, change=-92.1}
+22:40:54,698 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793493000000, windowEnd=1793494800000, average=47.833333333333336, maximum=51.0}
+22:40:54,698 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793496600000, change=-37.30000000000001}
+22:40:54,699 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793493000000, windowEnd=1793494800000, average=47.833333333333336, maximum=51.0}
+22:40:54,699 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793493600000, windowEnd=1793495400000, average=85.43333333333334, maximum=163.8}
+22:40:54,699 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793493600000, windowEnd=1793495400000, average=85.43333333333334, maximum=163.8}
+22:40:54,800 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793497200000, change=-25.900000000000006}
+22:40:54,900 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793494200000, windowEnd=1793496000000, average=176.29999999999998, maximum=320.5}
+22:40:54,900 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793494200000, windowEnd=1793496000000, average=176.29999999999998, maximum=320.5}
+22:40:54,900 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793497800000, change=-25.0}
+22:40:54,900 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793494800000, windowEnd=1793496600000, average=237.5666666666667, maximum=320.5}
+22:40:54,900 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793494800000, windowEnd=1793496600000, average=237.5666666666667, maximum=320.5}
+22:40:54,901 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793495400000, windowEnd=1793497200000, average=246.66666666666666, maximum=320.5}
+22:40:54,901 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793495400000, windowEnd=1793497200000, average=246.66666666666666, maximum=320.5}
+22:40:55,001 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793498400000, change=-19.999999999999986}
+22:40:55,101 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793496000000, windowEnd=1793497800000, average=194.9, maximum=228.4}
+22:40:55,101 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793499000000, change=-15.299999999999997}
+22:40:55,102 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793496000000, windowEnd=1793497800000, average=194.9, maximum=228.4}
+22:40:55,102 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793496600000, windowEnd=1793498400000, average=165.49999999999997, maximum=191.1}
+22:40:55,102 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793496600000, windowEnd=1793498400000, average=165.49999999999997, maximum=191.1}
+22:40:55,202 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793499600000, change=-13.300000000000011}
+22:40:55,303 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793500200000, change=-11.899999999999991}
+22:40:55,303 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793497200000, windowEnd=1793499000000, average=141.86666666666665, maximum=165.2}
+22:40:55,304 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793497200000, windowEnd=1793499000000, average=141.86666666666665, maximum=165.2}
+22:40:55,304 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793497800000, windowEnd=1793499600000, average=121.76666666666665, maximum=140.2}
+22:40:55,304 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793497800000, windowEnd=1793499600000, average=121.76666666666665, maximum=140.2}
+22:40:55,403 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793500800000, change=-10.299999999999997}
+22:40:55,504 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793501400000, change=-9.800000000000004}
+22:40:55,504 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793498400000, windowEnd=1793500200000, average=105.56666666666668, maximum=120.2}
+22:40:55,504 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793498400000, windowEnd=1793500200000, average=105.56666666666668, maximum=120.2}
+22:40:55,504 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793499000000, windowEnd=1793500800000, average=92.06666666666666, maximum=104.9}
+22:40:55,504 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793499000000, windowEnd=1793500800000, average=92.06666666666666, maximum=104.9}
+22:40:55,604 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793502000000, change=-7.100000000000001}
+22:40:55,705 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793499600000, windowEnd=1793501400000, average=80.23333333333333, maximum=91.6}
+22:40:55,705 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793499600000, windowEnd=1793501400000, average=80.23333333333333, maximum=91.6}
+22:40:55,705 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793500200000, windowEnd=1793502000000, average=69.56666666666668, maximum=79.7}
+22:40:55,705 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793500200000, windowEnd=1793502000000, average=69.56666666666668, maximum=79.7}
+22:40:55,705 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793502600000, change=-3.799999999999997}
+22:40:55,806 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793503200000, change=-3.4000000000000057}
+22:40:55,906 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793503800000, change=-3.6999999999999957}
+22:40:55,907 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793500800000, windowEnd=1793502600000, average=60.5, maximum=69.4}
+22:40:55,907 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793500800000, windowEnd=1793502600000, average=60.5, maximum=69.4}
+22:40:55,907 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793501400000, windowEnd=1793503200000, average=53.6, maximum=59.6}
+22:40:55,907 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793501400000, windowEnd=1793503200000, average=53.6, maximum=59.6}
+22:40:56,007 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793504400000, change=-2.8000000000000043}
+22:40:56,107 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793505000000, change=-2.5999999999999943}
+22:40:56,107 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793502000000, windowEnd=1793503800000, average=48.833333333333336, maximum=52.5}
+22:40:56,107 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793502000000, windowEnd=1793503800000, average=48.833333333333336, maximum=52.5}
+22:40:56,108 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793502600000, windowEnd=1793504400000, average=45.199999999999996, maximum=48.7}
+22:40:56,108 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793502600000, windowEnd=1793504400000, average=45.199999999999996, maximum=48.7}
+22:40:56,207 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793505600000, change=-2.8000000000000043}
+22:40:56,308 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793506200000, change=-2.3999999999999986}
+22:40:56,309 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793503200000, windowEnd=1793505000000, average=41.9, maximum=45.3}
+22:40:56,309 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793503200000, windowEnd=1793505000000, average=41.9, maximum=45.3}
+22:40:56,309 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793503800000, windowEnd=1793505600000, average=38.86666666666667, maximum=41.6}
+22:40:56,309 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793503800000, windowEnd=1793505600000, average=38.86666666666667, maximum=41.6}
+22:40:56,409 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793506800000, change=0.0}
+22:40:56,509 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793507400000, change=2.0}
+22:40:56,509 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793504400000, windowEnd=1793506200000, average=36.13333333333333, maximum=38.8}
+22:40:56,509 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793504400000, windowEnd=1793506200000, average=36.13333333333333, maximum=38.8}
+22:40:56,509 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793505000000, windowEnd=1793506800000, average=33.53333333333333, maximum=36.2}
+22:40:56,610 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793508000000, change=3.200000000000003}
+22:40:56,712 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793508600000, change=3.5}
+22:40:56,712 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793505600000, windowEnd=1793507400000, average=31.8, maximum=33.4}
+22:40:56,712 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793506200000, windowEnd=1793508000000, average=31.666666666666668, maximum=33.0}
+22:40:56,813 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793509200000, change=0.19999999999999574}
+22:40:56,915 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793509800000, change=-1.5}
+22:40:56,915 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793506800000, windowEnd=1793508600000, average=33.4, maximum=36.2}
+22:40:56,915 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793507400000, windowEnd=1793509200000, average=36.300000000000004, maximum=39.7}
+22:40:56,915 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793507400000, windowEnd=1793509200000, average=36.300000000000004, maximum=39.7}
+22:40:57,015 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793510400000, change=-2.0}
+22:40:57,116 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793508000000, windowEnd=1793509800000, average=38.6, maximum=39.9}
+22:40:57,117 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793508000000, windowEnd=1793509800000, average=38.6, maximum=39.9}
+22:40:57,117 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793508600000, windowEnd=1793510400000, average=39.333333333333336, maximum=39.9}
+22:40:57,117 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793508600000, windowEnd=1793510400000, average=39.333333333333336, maximum=39.9}
+22:40:57,116 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793511000000, change=-1.6999999999999957}
+22:40:57,217 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793511600000, change=-1.8000000000000043}
+22:40:57,317 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793512200000, change=-1.7999999999999972}
+22:40:57,318 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793509200000, windowEnd=1793511000000, average=38.23333333333333, maximum=39.9}
+22:40:57,318 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793509200000, windowEnd=1793511000000, average=38.23333333333333, maximum=39.9}
+22:40:57,318 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793509800000, windowEnd=1793511600000, average=36.5, maximum=38.4}
+22:40:57,318 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793509800000, windowEnd=1793511600000, average=36.5, maximum=38.4}
+22:40:57,418 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793512800000, change=-1.0}
+22:40:57,520 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793513400000, change=-1.3000000000000007}
+22:40:57,520 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793510400000, windowEnd=1793512200000, average=34.666666666666664, maximum=36.4}
+22:40:57,520 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793511000000, windowEnd=1793512800000, average=32.9, maximum=34.7}
+22:40:57,620 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793514000000, change=-0.6999999999999993}
+22:40:57,721 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793514600000, change=-0.40000000000000213}
+22:40:57,721 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793511600000, windowEnd=1793513400000, average=31.366666666666664, maximum=32.9}
+22:40:57,721 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793512200000, windowEnd=1793514000000, average=30.0, maximum=31.1}
+22:40:57,821 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793515200000, change=-0.09999999999999787}
+22:40:57,922 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793515800000, change=-0.5}
+22:40:57,922 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793512800000, windowEnd=1793514600000, average=29.0, maximum=30.1}
+22:40:57,922 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793513400000, windowEnd=1793515200000, average=28.200000000000003, maximum=28.8}
+22:40:58,023 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793516400000, change=-1.4000000000000021}
+22:40:58,124 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793517000000, change=-1.5}
+22:40:58,124 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793514000000, windowEnd=1793515800000, average=27.8, maximum=28.1}
+22:40:58,124 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793514600000, windowEnd=1793516400000, average=27.46666666666667, maximum=27.7}
+22:40:58,224 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793517600000, change=-0.6999999999999993}
+22:40:58,325 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793518200000, change=-1.1999999999999993}
+22:40:58,325 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793515200000, windowEnd=1793517000000, average=26.8, maximum=27.6}
+22:40:58,325 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793515800000, windowEnd=1793517600000, average=25.666666666666668, maximum=27.1}
+22:40:58,426 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793518800000, change=-1.6000000000000014}
+22:40:58,526 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793516400000, windowEnd=1793518200000, average=24.46666666666667, maximum=25.7}
+22:40:58,526 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793519400000, change=-3.8999999999999986}
+22:40:58,526 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793517000000, windowEnd=1793518800000, average=23.333333333333332, maximum=24.2}
+22:40:58,626 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793520000000, change=-1.6000000000000014}
+22:40:58,726 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793517600000, windowEnd=1793519400000, average=22.166666666666668, maximum=23.5}
+22:40:58,727 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793518200000, windowEnd=1793520000000, average=19.933333333333334, maximum=22.3}
+22:40:58,726 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793520600000, change=-0.6999999999999993}
+22:40:58,828 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793521200000, change=-0.9000000000000004}
+22:40:58,929 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793521800000, change=-0.40000000000000036}
+22:40:58,929 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793518800000, windowEnd=1793520600000, average=17.566666666666666, maximum=20.7}
+22:40:58,929 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793519400000, windowEnd=1793521200000, average=15.5, maximum=16.8}
+22:40:59,030 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793522400000, change=0.8000000000000007}
+22:40:59,130 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793523000000, change=-0.09999999999999964}
+22:40:59,130 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793520000000, windowEnd=1793521800000, average=14.433333333333332, maximum=15.2}
+22:40:59,130 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793520600000, windowEnd=1793522400000, average=13.766666666666666, maximum=14.5}
+22:40:59,231 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793523600000, change=1.4000000000000004}
+22:40:59,332 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793524200000, change=2.1999999999999993}
+22:40:59,332 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793521200000, windowEnd=1793523000000, average=13.6, maximum=14.0}
+22:40:59,332 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793521800000, windowEnd=1793523600000, average=13.700000000000001, maximum=14.0}
+22:40:59,433 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793524800000, change=1.1000000000000014}
+22:40:59,533 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793522400000, windowEnd=1793524200000, average=14.4, maximum=15.3}
+22:40:59,534 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793523000000, windowEnd=1793524800000, average=15.566666666666668, maximum=17.5}
+22:40:59,534 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793525400000, change=-0.10000000000000142}
+22:40:59,635 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793526000000, change=0.0}
+22:40:59,735 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793523600000, windowEnd=1793525400000, average=17.133333333333333, maximum=18.6}
+22:40:59,735 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793526600000, change=-0.6000000000000014}
+22:40:59,735 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793524200000, windowEnd=1793526000000, average=18.2, maximum=18.6}
+22:40:59,835 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793527200000, change=-0.3999999999999986}
+22:40:59,936 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793524800000, windowEnd=1793526600000, average=18.533333333333335, maximum=18.6}
+22:40:59,936 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793525400000, windowEnd=1793527200000, average=18.3, maximum=18.5}
+22:40:59,936 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793527800000, change=-0.8000000000000007}
+22:41:00,036 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793528400000, change=-1.799999999999999}
+22:41:00,137 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793529000000, change=-0.9000000000000004}
+22:41:00,137 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793526000000, windowEnd=1793527800000, average=17.966666666666665, maximum=18.5}
+22:41:00,137 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793526600000, windowEnd=1793528400000, average=17.366666666666664, maximum=17.9}
+22:41:00,237 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793529600000, change=-0.5}
+22:41:00,337 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793527200000, windowEnd=1793529000000, average=16.366666666666667, maximum=17.5}
+22:41:00,337 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793527800000, windowEnd=1793529600000, average=15.200000000000001, maximum=16.7}
+22:41:00,337 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793530200000, change=-0.3000000000000007}
+22:41:00,437 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793530800000, change=-0.6999999999999993}
+22:41:00,539 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793531400000, change=-0.9000000000000004}
+22:41:00,539 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793528400000, windowEnd=1793530200000, average=14.133333333333333, maximum=14.9}
+22:41:00,539 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793529000000, windowEnd=1793530800000, average=13.566666666666668, maximum=14.0}
+22:41:00,640 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793532000000, change=-0.5}
+22:41:00,741 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793529600000, windowEnd=1793531400000, average=13.066666666666668, maximum=13.5}
+22:41:00,741 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793532600000, change=-0.1999999999999993}
+22:41:00,841 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793533200000, change=-0.20000000000000107}
+22:41:00,942 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793530200000, windowEnd=1793532000000, average=12.433333333333332, maximum=13.2}
+22:41:00,942 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793533800000, change=-0.3999999999999986}
+22:41:00,942 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793530800000, windowEnd=1793532600000, average=11.733333333333334, maximum=12.5}
+22:41:00,942 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793531400000, windowEnd=1793533200000, average=11.200000000000001, maximum=11.6}
+22:41:01,043 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793534400000, change=-0.5}
+22:41:01,144 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793535000000, change=-0.20000000000000107}
+22:41:01,144 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793532000000, windowEnd=1793533800000, average=10.9, maximum=11.1}
+22:41:01,144 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793532600000, windowEnd=1793534400000, average=10.633333333333335, maximum=10.9}
+22:41:01,244 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793535600000, change=-0.1999999999999993}
+22:41:01,344 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793536200000, change=-0.5}
+22:41:01,344 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793533200000, windowEnd=1793535000000, average=10.266666666666667, maximum=10.7}
+22:41:01,345 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793533800000, windowEnd=1793535600000, average=9.9, maximum=10.3}
+22:41:01,445 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793536800000, change=-1.0}
+22:41:01,546 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793537400000, change=-0.3000000000000007}
+22:41:01,546 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793534400000, windowEnd=1793536200000, average=9.6, maximum=9.8}
+22:41:01,546 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793535000000, windowEnd=1793536800000, average=9.299999999999999, maximum=9.6}
+22:41:01,647 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793538000000, change=-0.1999999999999993}
+22:41:01,748 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793538600000, change=-0.10000000000000053}
+22:41:01,748 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793535600000, windowEnd=1793537400000, average=8.733333333333334, maximum=9.4}
+22:41:01,748 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793536200000, windowEnd=1793538000000, average=8.133333333333333, maximum=8.9}
+22:41:01,848 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793539200000, change=-0.2999999999999998}
+22:41:01,949 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793539800000, change=18.8}
+22:41:01,949 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793536800000, windowEnd=1793538600000, average=7.633333333333333, maximum=7.9}
+22:41:01,949 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793537400000, windowEnd=1793539200000, average=7.433333333333334, maximum=7.6}
+22:41:02,050 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793540400000, change=113.50000000000001}
+22:41:02,150 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793538000000, windowEnd=1793539800000, average=7.233333333333333, maximum=7.4}
+22:41:02,150 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793541000000, change=-36.900000000000006}
+22:41:02,150 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793538600000, windowEnd=1793540400000, average=13.366666666666667, maximum=25.8}
+22:41:02,253 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793541600000, change=-21.10000000000001}
+22:41:02,353 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793542200000, change=-13.599999999999994}
+22:41:02,353 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793539200000, windowEnd=1793541000000, average=57.366666666666674, maximum=139.3}
+22:41:02,353 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793539200000, windowEnd=1793541000000, average=57.366666666666674, maximum=139.3}
+22:41:02,353 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793539800000, windowEnd=1793541600000, average=89.16666666666667, maximum=139.3}
+22:41:02,353 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793539800000, windowEnd=1793541600000, average=89.16666666666667, maximum=139.3}
+22:41:02,455 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793542800000, change=-10.900000000000006}
+22:41:02,556 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793543400000, change=-6.299999999999997}
+22:41:02,556 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793540400000, windowEnd=1793542200000, average=107.66666666666667, maximum=139.3}
+22:41:02,556 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793540400000, windowEnd=1793542200000, average=107.66666666666667, maximum=139.3}
+22:41:02,556 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793541000000, windowEnd=1793542800000, average=83.8, maximum=102.4}
+22:41:02,557 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793541000000, windowEnd=1793542800000, average=83.8, maximum=102.4}
+22:41:02,656 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793544000000, change=-3.8999999999999986}
+22:41:02,756 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793544600000, change=-4.0}
+22:41:02,756 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793541600000, windowEnd=1793543400000, average=68.60000000000001, maximum=81.3}
+22:41:02,756 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793541600000, windowEnd=1793543400000, average=68.60000000000001, maximum=81.3}
+22:41:02,756 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793542200000, windowEnd=1793544000000, average=58.333333333333336, maximum=67.7}
+22:41:02,756 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793542200000, windowEnd=1793544000000, average=58.333333333333336, maximum=67.7}
+22:41:02,857 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793545200000, change=-3.700000000000003}
+22:41:02,957 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793542800000, windowEnd=1793544600000, average=51.300000000000004, maximum=56.8}
+22:41:02,957 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793545800000, change=-3.5}
+22:41:02,957 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793542800000, windowEnd=1793544600000, average=51.300000000000004, maximum=56.8}
+22:41:02,958 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793543400000, windowEnd=1793545200000, average=46.56666666666666, maximum=50.5}
+22:41:02,958 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793543400000, windowEnd=1793545200000, average=46.56666666666666, maximum=50.5}
+22:41:03,058 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793546400000, change=-2.3999999999999986}
+22:41:03,158 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793544000000, windowEnd=1793545800000, average=42.699999999999996, maximum=46.6}
+22:41:03,158 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793544000000, windowEnd=1793545800000, average=42.699999999999996, maximum=46.6}
+22:41:03,158 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793544600000, windowEnd=1793546400000, average=38.96666666666667, maximum=42.6}
+22:41:03,158 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793544600000, windowEnd=1793546400000, average=38.96666666666667, maximum=42.6}
+22:41:03,158 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793547000000, change=-3.3000000000000007}
+22:41:03,259 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793547600000, change=-2.8000000000000007}
+22:41:03,359 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793545200000, windowEnd=1793547000000, average=35.766666666666666, maximum=38.9}
+22:41:03,359 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793545200000, windowEnd=1793547000000, average=35.766666666666666, maximum=38.9}
+22:41:03,359 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793548200000, change=24.700000000000003}
+22:41:03,359 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793545800000, windowEnd=1793547600000, average=32.7, maximum=35.4}
+22:41:03,460 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793548800000, change=-1.0}
+22:41:03,561 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793546400000, windowEnd=1793548200000, average=29.866666666666664, maximum=33.0}
+22:41:03,561 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793549400000, change=-3.3000000000000043}
+22:41:03,561 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793547000000, windowEnd=1793548800000, average=36.06666666666666, maximum=51.6}
+22:41:03,561 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793547000000, windowEnd=1793548800000, average=36.06666666666666, maximum=51.6}
+22:41:03,661 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793550000000, change=-4.199999999999996}
+22:41:03,762 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793550600000, change=-4.700000000000003}
+22:41:03,762 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793547600000, windowEnd=1793549400000, average=43.03333333333333, maximum=51.6}
+22:41:03,762 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793547600000, windowEnd=1793549400000, average=43.03333333333333, maximum=51.6}
+22:41:03,762 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793548200000, windowEnd=1793550000000, average=49.833333333333336, maximum=51.6}
+22:41:03,762 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793548200000, windowEnd=1793550000000, average=49.833333333333336, maximum=51.6}
+22:41:03,862 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793551200000, change=-4.5}
+22:41:03,963 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793551800000, change=-4.0}
+22:41:03,963 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793548800000, windowEnd=1793550600000, average=47.0, maximum=50.6}
+22:41:03,963 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793548800000, windowEnd=1793550600000, average=47.0, maximum=50.6}
+22:41:03,963 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793549400000, windowEnd=1793551200000, average=42.93333333333334, maximum=47.3}
+22:41:03,963 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793549400000, windowEnd=1793551200000, average=42.93333333333334, maximum=47.3}
+22:41:04,064 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793552400000, change=-4.399999999999999}
+22:41:04,164 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793550000000, windowEnd=1793551800000, average=38.46666666666667, maximum=43.1}
+22:41:04,164 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793553000000, change=-3.6999999999999993}
+22:41:04,164 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793550000000, windowEnd=1793551800000, average=38.46666666666667, maximum=43.1}
+22:41:04,164 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793550600000, windowEnd=1793552400000, average=34.06666666666666, maximum=38.4}
+22:41:04,265 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793553600000, change=-3.1000000000000014}
+22:41:04,365 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793551200000, windowEnd=1793553000000, average=29.766666666666666, maximum=33.9}
+22:41:04,365 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793554200000, change=-1.8999999999999986}
+22:41:04,366 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793551800000, windowEnd=1793553600000, average=25.733333333333334, maximum=29.9}
+22:41:04,468 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793554800000, change=-1.8000000000000007}
+22:41:04,569 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793555400000, change=0.0}
+22:41:04,569 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793552400000, windowEnd=1793554200000, average=22.0, maximum=25.5}
+22:41:04,569 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793553000000, windowEnd=1793554800000, average=19.099999999999998, maximum=21.8}
+22:41:04,671 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793556000000, change=1.6000000000000014}
+22:41:04,770 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793553600000, windowEnd=1793555400000, average=16.833333333333332, maximum=18.7}
+22:41:04,770 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793554200000, windowEnd=1793556000000, average=15.6, maximum=16.8}
+22:41:04,771 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793556600000, change=1.3999999999999986}
+22:41:04,871 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793557200000, change=2.0}
+22:41:04,970 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793554800000, windowEnd=1793556600000, average=15.533333333333333, maximum=16.6}
+22:41:04,971 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793555400000, windowEnd=1793557200000, average=16.533333333333335, maximum=18.0}
+22:41:04,971 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793557800000, change=1.3999999999999986}
+22:41:05,071 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793558400000, change=0.8000000000000007}
+22:41:05,172 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793556000000, windowEnd=1793557800000, average=18.2, maximum=20.0}
+22:41:05,172 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793556600000, windowEnd=1793558400000, average=19.8, maximum=21.4}
+22:41:05,172 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793559000000, change=0.1999999999999993}
+22:41:05,272 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793559600000, change=0.40000000000000213}
+22:41:05,372 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793560200000, change=-0.8000000000000007}
+22:41:05,372 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793557200000, windowEnd=1793559000000, average=21.2, maximum=22.2}
+22:41:05,373 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793557800000, windowEnd=1793559600000, average=22.0, maximum=22.4}
+22:41:05,473 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793560800000, change=-0.3000000000000007}
+22:41:05,574 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793561400000, change=-0.8000000000000007}
+22:41:05,574 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793558400000, windowEnd=1793560200000, average=22.466666666666665, maximum=22.8}
+22:41:05,574 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793559000000, windowEnd=1793560800000, average=22.400000000000002, maximum=22.8}
+22:41:05,674 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793562000000, change=-1.3999999999999986}
+22:41:05,774 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793562600000, change=-0.6000000000000014}
+22:41:05,774 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793559600000, windowEnd=1793561400000, average=22.166666666666668, maximum=22.8}
+22:41:05,774 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793560200000, windowEnd=1793562000000, average=21.53333333333333, maximum=22.0}
+22:41:05,874 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793563200000, change=165.5}
+22:41:05,975 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793563800000, change=6.299999999999983}
+22:41:05,975 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793560800000, windowEnd=1793562600000, average=20.7, maximum=21.7}
+22:41:05,975 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793561400000, windowEnd=1793563200000, average=19.766666666666666, maximum=20.9}
+22:41:06,075 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793564400000, change=-35.19999999999999}
+22:41:06,177 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793565000000, change=-25.80000000000001}
+22:41:06,177 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793562000000, windowEnd=1793563800000, average=74.26666666666667, maximum=184.4}
+22:41:06,177 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793562000000, windowEnd=1793563800000, average=74.26666666666667, maximum=184.4}
+22:41:06,177 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793562600000, windowEnd=1793564400000, average=131.33333333333334, maximum=190.7}
+22:41:06,177 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793562600000, windowEnd=1793564400000, average=131.33333333333334, maximum=190.7}
+22:41:06,277 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793565600000, change=-23.89999999999999}
+22:41:06,377 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793563200000, windowEnd=1793565000000, average=176.86666666666667, maximum=190.7}
+22:41:06,377 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793563200000, windowEnd=1793565000000, average=176.86666666666667, maximum=190.7}
+22:41:06,377 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793563800000, windowEnd=1793565600000, average=158.63333333333333, maximum=190.7}
+22:41:06,377 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793563800000, windowEnd=1793565600000, average=158.63333333333333, maximum=190.7}
+22:41:06,377 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793566200000, change=-16.700000000000003}
+22:41:06,478 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793566800000, change=-13.799999999999997}
+22:41:06,578 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793567400000, change=-9.799999999999997}
+22:41:06,578 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793564400000, windowEnd=1793566200000, average=130.33333333333334, maximum=155.5}
+22:41:06,578 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793564400000, windowEnd=1793566200000, average=130.33333333333334, maximum=155.5}
+22:41:06,578 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793565000000, windowEnd=1793566800000, average=108.2, maximum=129.7}
+22:41:06,578 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793565000000, windowEnd=1793566800000, average=108.2, maximum=129.7}
+22:41:06,679 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793568000000, change=-8.899999999999999}
+22:41:06,779 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793565600000, windowEnd=1793567400000, average=90.06666666666666, maximum=105.8}
+22:41:06,779 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793568600000, change=-5.200000000000003}
+22:41:06,779 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793565600000, windowEnd=1793567400000, average=90.06666666666666, maximum=105.8}
+22:41:06,779 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793566200000, windowEnd=1793568000000, average=76.63333333333333, maximum=89.1}
+22:41:06,779 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793566200000, windowEnd=1793568000000, average=76.63333333333333, maximum=89.1}
+22:41:06,880 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793569200000, change=-3.6000000000000014}
+22:41:06,979 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793566800000, windowEnd=1793568600000, average=65.8, maximum=75.3}
+22:41:06,980 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793566800000, windowEnd=1793568600000, average=65.8, maximum=75.3}
+22:41:06,980 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793567400000, windowEnd=1793569200000, average=57.833333333333336, maximum=65.5}
+22:41:06,980 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793567400000, windowEnd=1793569200000, average=57.833333333333336, maximum=65.5}
+22:41:06,980 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793569800000, change=-3.1999999999999957}
+22:41:07,081 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793570400000, change=-3.5}
+22:41:07,180 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793568000000, windowEnd=1793569800000, average=51.93333333333334, maximum=56.6}
+22:41:07,180 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793568000000, windowEnd=1793569800000, average=51.93333333333334, maximum=56.6}
+22:41:07,180 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793568600000, windowEnd=1793570400000, average=47.93333333333333, maximum=51.4}
+22:41:07,180 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793568600000, windowEnd=1793570400000, average=47.93333333333333, maximum=51.4}
+22:41:07,181 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793571000000, change=-2.700000000000003}
+22:41:07,282 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793571600000, change=-3.8999999999999986}
+22:41:07,383 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793572200000, change=-2.3999999999999986}
+22:41:07,383 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793569200000, windowEnd=1793571000000, average=44.5, maximum=47.8}
+22:41:07,383 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793569200000, windowEnd=1793571000000, average=44.5, maximum=47.8}
+22:41:07,383 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793569800000, windowEnd=1793571600000, average=41.36666666666667, maximum=44.6}
+22:41:07,383 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793569800000, windowEnd=1793571600000, average=41.36666666666667, maximum=44.6}
+22:41:07,485 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793572800000, change=-2.400000000000002}
+22:41:07,587 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793573400000, change=-2.6999999999999993}
+22:41:07,587 WARN  pm25report.ReadingAnomalySink                               [] - ReadingStats{sensorId=279664, windowStart=1793570400000, windowEnd=1793572200000, average=38.0, maximum=41.1}
+22:41:07,587 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793570400000, windowEnd=1793572200000, average=38.0, maximum=41.1}
+22:41:07,587 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793571000000, windowEnd=1793572800000, average=35.0, maximum=38.4}
+22:41:07,687 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793574000000, change=-2.3000000000000007}
+22:41:07,787 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793571600000, windowEnd=1793573400000, average=32.1, maximum=34.5}
+22:41:07,787 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793574600000, change=-2.6999999999999993}
+22:41:07,788 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793572200000, windowEnd=1793574000000, average=29.599999999999998, maximum=32.1}
+22:41:07,887 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793575200000, change=-2.1999999999999993}
+22:41:07,988 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793575800000, change=-1.6000000000000014}
+22:41:07,988 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793572800000, windowEnd=1793574600000, average=27.133333333333336, maximum=29.7}
+22:41:07,988 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793573400000, windowEnd=1793575200000, average=24.566666666666666, maximum=27.0}
+22:41:08,088 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793576400000, change=-1.5999999999999979}
+22:41:08,123 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793574000000, windowEnd=1793575800000, average=22.166666666666668, maximum=24.7}
+22:41:08,123 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793574600000, windowEnd=1793576400000, average=20.0, maximum=22.0}
+22:41:08,123 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793575200000, windowEnd=1793577000000, average=18.2, maximum=19.8}
+22:41:08,123 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793575800000, windowEnd=1793577600000, average=16.766666666666666, maximum=18.2}
+22:41:08,123 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793576400000, windowEnd=1793578200000, average=16.05, maximum=16.6}
+22:41:08,123 INFO  pm25report.ReadingStatsSink                                 [] - ReadingStats{sensorId=279664, windowStart=1793577000000, windowEnd=1793578800000, average=15.5, maximum=15.5}
+22:41:08,124 INFO  pm25report.ReadingChangeSink                                [] - ReadingChange{sensorId=279664, timestamp=1793577000000, change=-1.1000000000000014}
+
+Process finished with exit code 0

@@ -31,26 +31,43 @@ CSV of readings ──> replay_producer.py ──> Kafka topic: aq-readings ─�
 ## Quick start
 
 ```bash
-# 1. Start Kafka + Flink (the first build downloads ~1 GB and takes a few minutes)
+# 1. Build the Java Flink job
+mvn -f flink/java/pom.xml clean package -DskipTests
+
+# 2. Start Kafka + Flink (the first build downloads ~1 GB and takes a few minutes)
 docker compose up -d --build
 
-# 2. Check that it's running
+# 3. Check that it's running
 docker compose ps                    # kafka-init should show "Exited (0)", everything else "running"
 docker compose logs kafka-init       # should list topics aq-readings and aq-anomalies
 
-# 3. Install the producer's dependencies (a virtual environment is recommended)
+# 4. Install the producer's dependencies (a virtual environment is recommended)
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r producer/requirements.txt
 
-# 4. Start the Flink smoke-test job (reads Kafka and prints)
+# 5. Start the Flink smoke-test job (reads Kafka and prints)
 docker compose exec jobmanager flink run -d -py /opt/flink/jobs/smoke_test.py
 
-# 5. Send some real readings (download and clean them first, see data/README.md)
+# 6. Submit the Java Flink streaming job (parallelism = 2)
+docker compose exec jobmanager \
+  flink run -d -p 2 \
+  -c pm25report.ReadingFunctionJob \
+  /opt/flink/usrlib/airquality-0.1.jar kafka
+
+# 7. Send some real readings (download and clean them first, see data/README.md)
 python producer/replay_producer.py --file data/processed/readings.csv --rate 50 --limit 500
 
-# 6. Confirm Flink received it
+# 8. Confirm Flink received it
 docker compose logs --tail 20 taskmanager
+
+# 9. Inspect the processed statistics in Kafka
+docker compose exec kafka \
+  /opt/kafka/bin/kafka-console-consumer.sh \
+  --bootstrap-server kafka:9092 \
+  --topic aq-anomalies \
+  --from-beginning \
+  --max-messages 5
 ```
 
 | UI | URL |
@@ -96,6 +113,21 @@ python producer/verify_topic.py --stats analysis/results/high.json
 
 Other options: `--rate N` for any rate (0 = as fast as possible), `--spread-sensors N` to use
 all N partitions (see below), `--dry-run` to print messages instead of sending.
+
+### Running the Consumer
+```bash
+# Use the -p flag to set the Flink job's parallelism. For example, to run the job with parallelism 4:
+docker compose exec jobmanager \
+  flink run -d -p 4 \
+  -c pm25report.ReadingFunctionJob \
+  /opt/flink/usrlib/airquality-0.1.jar kafka
+```
+To change the parallelism of a running job, first list the active jobs and cancel the existing one:
+```bash
+docker compose exec jobmanager flink list
+docker compose exec jobmanager flink cancel <JOB_ID>
+```
+Then resubmit the job with the desired -p value.
 
 ### Tests
 
@@ -179,7 +211,7 @@ on hardware.
 
 ## AI use
 
-Claude (Anthropic) was used as a coding assistant to do the following:
+Claude (Anthropic) and ChatGPT (OpenAI) were used as coding assistants to do the following:
 
 - Setting up and organizing the project files and directory structure.
 - Assisting with PurpleAir API requests and historical data retrieval.
@@ -189,5 +221,6 @@ Claude (Anthropic) was used as a coding assistant to do the following:
 - Creating performance experiment scripts, results tables, and visualizations.
 - Improving code readability.
 - Drafting and revising README documentation.
+- Troubleshoot Docker configuration and Kafka producer-consumer connectivity issues
 
 Everything produced was reviewed, ran, tested, and verified.  
