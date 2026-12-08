@@ -54,7 +54,9 @@ public class ReadingParser {
         reading.setSensorId(sensorId);
         reading.setTimestamp(timestamp);
         reading.setPm25(pm25);
-
+        reading.setSeq(seq);
+        reading.setRunId(runId);
+        reading.setProduceTsMs(produceTsMs);
         return reading;
     }
 
