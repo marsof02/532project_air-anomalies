@@ -54,14 +54,17 @@ docker compose exec jobmanager \
   flink run -d -p 2 \
   -c pm25report.ReadingFunctionJob \
   /opt/flink/usrlib/airquality-0.1.jar kafka
+  
+# 7. Open a second terminal and activate the virtual environment
+source .venv/bin/activate
 
-# 7. Send some real readings (download and clean them first, see data/README.md)
+# 8. Send some real readings in the second terminal (download and clean them first, see data/README.md)
 python producer/replay_producer.py --file data/processed/readings.csv --rate 50 --limit 500
 
-# 8. Confirm Flink received it
+# 9. Confirm Flink received it
 docker compose logs --tail 20 taskmanager
 
-# 9. Inspect the processed statistics in Kafka
+# 10. Inspect the processed statistics in Kafka
 docker compose exec kafka \
   /opt/kafka/bin/kafka-console-consumer.sh \
   --bootstrap-server kafka:9092 \
