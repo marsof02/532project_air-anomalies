@@ -38,6 +38,11 @@ COPY --from=java-builder \
          /app/target/airquality-0.1.jar \
          /opt/flink/usrlib/airquality-0.1.jar
 
+# Maintain compatibility with the experiment runner
+RUN mkdir -p /opt/flink/java-jars && \
+    ln -s /opt/flink/usrlib/airquality-0.1.jar \
+          /opt/flink/java-jars/airquality-0.1.jar
+
 # Disable per-record output logging during Docker benchmarks
 RUN for config in /opt/flink/conf/log4j-console.properties /opt/flink/conf/log4j.properties; do \
         if [ -f "$config" ]; then \
@@ -49,6 +54,6 @@ RUN for config in /opt/flink/conf/log4j-console.properties /opt/flink/conf/log4j
                 'logger.readingAnomalies.name = pm25report.ReadingAnomalySink' \
                 'logger.readingAnomalies.level = OFF' >> "$config"; \
         fi; \
-    done \
+    done
 
 WORKDIR /opt/flink
