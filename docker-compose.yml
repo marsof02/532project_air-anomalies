@@ -94,7 +94,6 @@ services:
       - "8081:8081"   # Flink web dashboard
     volumes:
       - ./flink/jobs:/opt/flink/jobs   # edit jobs on your laptop, run them in the container
-      - ./flink/java/target:/opt/flink/java-jars:ro
     environment:
       - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - |
