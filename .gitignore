@@ -2,6 +2,8 @@ data/raw/
 data/processed/
 *.parquet
 *.zip
+flink/java/src/main/java/pm25report/sensordata
+flink/java/src/test/resources/mock_data
 
 # Experiment output (commit the final charts/CSVs on purpose if needed)
 results/raw/
