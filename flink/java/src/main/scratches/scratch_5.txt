@@ -1,0 +1,297 @@
+/usr/lib/jvm/java-21-openjdk-arm64/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -javaagent:/snap/intellij-idea/155/plugins/java/lib/idea_rt.jar=45263 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /home/mar/shared/pa_flink/frauddetection/target/classes:/home/mar/.m2/repository/org/apache/flink/flink-walkthrough-common/1.17.2/flink-walkthrough-common-1.17.2.jar:/home/mar/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/home/mar/.m2/repository/com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar:/home/mar/.m2/repository/org/apache/flink/flink-streaming-java/1.17.2/flink-streaming-java-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-core/1.17.2/flink-core-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-annotations/1.17.2/flink-annotations-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-metrics-core/1.17.2/flink-metrics-core-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-asm-9/9.3-16.1/flink-shaded-asm-9-9.3-16.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-jackson/2.13.4-16.1/flink-shaded-jackson-2.13.4-16.1.jar:/home/mar/.m2/repository/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/mar/.m2/repository/org/apache/commons/commons-text/1.10.0/commons-text-1.10.0.jar:/home/mar/.m2/repository/com/esotericsoftware/kryo/kryo/2.24.0/kryo-2.24.0.jar:/home/mar/.m2/repository/com/esotericsoftware/minlog/minlog/1.2/minlog-1.2.jar:/home/mar/.m2/repository/org/objenesis/objenesis/2.1/objenesis-2.1.jar:/home/mar/.m2/repository/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar:/home/mar/.m2/repository/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/mar/.m2/repository/org/apache/flink/flink-file-sink-common/1.17.2/flink-file-sink-common-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-runtime/1.17.2/flink-runtime-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-rpc-core/1.17.2/flink-rpc-core-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-rpc-akka-loader/1.17.2/flink-rpc-akka-loader-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-queryable-state-client-java/1.17.2/flink-queryable-state-client-java-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-hadoop-fs/1.17.2/flink-hadoop-fs-1.17.2.jar:/home/mar/.m2/repository/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-netty/4.1.82.Final-16.1/flink-shaded-netty-4.1.82.Final-16.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-zookeeper-3/3.7.1-16.1/flink-shaded-zookeeper-3-3.7.1-16.1.jar:/home/mar/.m2/repository/org/javassist/javassist/3.24.0-GA/javassist-3.24.0-GA.jar:/home/mar/.m2/repository/org/xerial/snappy/snappy-java/1.1.10.4/snappy-java-1.1.10.4.jar:/home/mar/.m2/repository/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-force-shading/16.1/flink-shaded-force-shading-16.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-java/1.17.2/flink-java-1.17.2.jar:/home/mar/.m2/repository/com/twitter/chill-java/0.7.6/chill-java-0.7.6.jar:/home/mar/.m2/repository/org/apache/flink/flink-shaded-guava/30.1.1-jre-16.1/flink-shaded-guava-30.1.1-jre-16.1.jar:/home/mar/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/home/mar/.m2/repository/org/apache/flink/flink-clients/1.17.2/flink-clients-1.17.2.jar:/home/mar/.m2/repository/org/apache/flink/flink-optimizer/1.17.2/flink-optimizer-1.17.2.jar:/home/mar/.m2/repository/commons-cli/commons-cli/1.5.0/commons-cli-1.5.0.jar:/home/mar/.m2/repository/org/apache/logging/log4j/log4j-slf4j-impl/2.17.1/log4j-slf4j-impl-2.17.1.jar:/home/mar/.m2/repository/org/apache/logging/log4j/log4j-api/2.17.1/log4j-api-2.17.1.jar:/home/mar/.m2/repository/org/apache/logging/log4j/log4j-core/2.17.1/log4j-core-2.17.1.jar pm25report.ReadingFunctionJob
+23:03:25,698 WARN  org.apache.flink.runtime.security.token.DefaultDelegationTokenManager [] - No tokens obtained so skipping notifications
+23:03:26,324 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils          [] - Log file environment variable 'log.file' is not set.
+23:03:26,324 WARN  org.apache.flink.runtime.webmonitor.WebMonitorUtils          [] - JobManager log files are unavailable in the web dashboard. Log file location not found in environment variable 'log.file' or configuration key 'web.log.path'.
+23:03:26,628 WARN  org.apache.flink.runtime.security.token.DefaultDelegationTokenManager [] - No tokens obtained so skipping notifications
+23:03:26,628 WARN  org.apache.flink.runtime.security.token.DefaultDelegationTokenManager [] - Tokens update task not started because either no tokens obtained or none of the tokens specified its renewal date
+Reading changes:3> Sensor 189233, Timestamp: 1793491800000, PM2.5 Change: -0.1
+Reading changes:3> Sensor 189233, Timestamp: 1793492400000, PM2.5 Change: 1.2
+Reading changes:3> Sensor 189233, Timestamp: 1793493000000, PM2.5 Change: 1.6
+Reading changes:3> Sensor 189233, Timestamp: 1793493600000, PM2.5 Change: -1.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793490000000, windowEnd=1793491800000, average=1673.4, maximum=1673.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793490600000, windowEnd=1793492400000, average=1673.35, maximum=1673.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793491200000, windowEnd=1793493000000, average=1673.7333333333333, maximum=1674.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793494200000, PM2.5 Change: -2.0
+Reading changes:3> Sensor 189233, Timestamp: 1793494800000, PM2.5 Change: 0.9
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793491800000, windowEnd=1793493600000, average=1674.6333333333332, maximum=1676.1}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793492400000, windowEnd=1793494200000, average=1675.1666666666667, maximum=1676.1}
+Reading changes:3> Sensor 189233, Timestamp: 1793495400000, PM2.5 Change: -0.9
+Reading changes:3> Sensor 189233, Timestamp: 1793496000000, PM2.5 Change: 1.9
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793493000000, windowEnd=1793494800000, average=1674.6333333333332, maximum=1676.1}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793493600000, windowEnd=1793495400000, average=1673.8666666666668, maximum=1674.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793496600000, PM2.5 Change: -0.1
+Reading changes:3> Sensor 189233, Timestamp: 1793497200000, PM2.5 Change: 2.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793494200000, windowEnd=1793496000000, average=1673.2, maximum=1673.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793494800000, windowEnd=1793496600000, average=1673.8333333333333, maximum=1674.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793497800000, PM2.5 Change: -1.3
+Reading changes:3> Sensor 189233, Timestamp: 1793498400000, PM2.5 Change: -0.4
+Reading changes:3> Sensor 189233, Timestamp: 1793499000000, PM2.5 Change: 2.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793495400000, windowEnd=1793497200000, average=1674.1333333333332, maximum=1674.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793496000000, windowEnd=1793497800000, average=1675.5666666666666, maximum=1677.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793499600000, PM2.5 Change: -2.0
+Reading changes:3> Sensor 189233, Timestamp: 1793500200000, PM2.5 Change: 0.0
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793496600000, windowEnd=1793498400000, average=1675.9333333333334, maximum=1677.2}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793497200000, windowEnd=1793499000000, average=1676.2, maximum=1677.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793500800000, PM2.5 Change: 0.2
+Reading changes:3> Sensor 189233, Timestamp: 1793501400000, PM2.5 Change: -1.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793497800000, windowEnd=1793499600000, average=1676.3666666666668, maximum=1677.7}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793498400000, windowEnd=1793500200000, average=1676.3, maximum=1677.7}
+Reading changes:3> Sensor 189233, Timestamp: 1793502000000, PM2.5 Change: 0.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793499000000, windowEnd=1793500800000, average=1676.3666666666668, maximum=1677.7}
+Reading changes:3> Sensor 189233, Timestamp: 1793502600000, PM2.5 Change: -0.6
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793499600000, windowEnd=1793501400000, average=1675.7666666666667, maximum=1675.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793503200000, PM2.5 Change: 0.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793500200000, windowEnd=1793502000000, average=1675.466666666667, maximum=1675.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793503800000, PM2.5 Change: 1.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793500800000, windowEnd=1793502600000, average=1675.4333333333332, maximum=1675.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793504400000, PM2.5 Change: -0.9
+Reading changes:3> Sensor 189233, Timestamp: 1793505000000, PM2.5 Change: -1.7
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793501400000, windowEnd=1793503200000, average=1675.1333333333332, maximum=1675.6}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793502000000, windowEnd=1793503800000, average=1675.3333333333333, maximum=1675.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793505600000, PM2.5 Change: 5.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793502600000, windowEnd=1793504400000, average=1675.8666666666668, maximum=1677.2}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793503200000, windowEnd=1793505000000, average=1676.3000000000002, maximum=1677.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793506200000, PM2.5 Change: -3.3
+Reading changes:3> Sensor 189233, Timestamp: 1793506800000, PM2.5 Change: 8.0
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793503800000, windowEnd=1793505600000, average=1676.0333333333335, maximum=1677.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793507400000, PM2.5 Change: 0.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793504400000, windowEnd=1793506200000, average=1676.8999999999999, maximum=1679.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793508000000, PM2.5 Change: -3.4
+Reading changes:3> Sensor 189233, Timestamp: 1793508600000, PM2.5 Change: -2.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793505000000, windowEnd=1793506800000, average=1676.9666666666665, maximum=1679.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793505600000, windowEnd=1793507400000, average=1680.2666666666667, maximum=1684.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793509200000, PM2.5 Change: 1.4
+Reading changes:3> Sensor 189233, Timestamp: 1793509800000, PM2.5 Change: -4.6
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793506200000, windowEnd=1793508000000, average=1682.1000000000001, maximum=1685.3}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793506800000, windowEnd=1793508600000, average=1683.9000000000003, maximum=1685.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793510400000, PM2.5 Change: -0.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793507400000, windowEnd=1793509200000, average=1682.2333333333333, maximum=1685.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793511000000, PM2.5 Change: 0.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793508000000, windowEnd=1793509800000, average=1680.7666666666667, maximum=1681.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793511600000, PM2.5 Change: -1.9
+Reading changes:3> Sensor 189233, Timestamp: 1793512200000, PM2.5 Change: 6.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793508600000, windowEnd=1793510400000, average=1678.8999999999999, maximum=1680.9}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793509200000, windowEnd=1793511000000, average=1677.7666666666664, maximum=1680.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793512800000, PM2.5 Change: -5.0
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793509800000, windowEnd=1793511600000, average=1676.3, maximum=1676.5}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793510400000, windowEnd=1793512200000, average=1675.7333333333333, maximum=1676.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793513400000, PM2.5 Change: -1.2
+Reading changes:3> Sensor 189233, Timestamp: 1793514000000, PM2.5 Change: 0.6
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793511000000, windowEnd=1793512800000, average=1677.3, maximum=1680.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793514600000, PM2.5 Change: -0.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793511600000, windowEnd=1793513400000, average=1677.0666666666666, maximum=1680.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793515200000, PM2.5 Change: 7.0
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793512200000, windowEnd=1793514000000, average=1677.0666666666666, maximum=1680.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793515800000, PM2.5 Change: -6.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793512800000, windowEnd=1793514600000, average=1675.1999999999998, maximum=1675.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793516400000, PM2.5 Change: 1.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793513400000, windowEnd=1793515200000, average=1674.7333333333336, maximum=1675.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793517000000, PM2.5 Change: 0.0
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793514000000, windowEnd=1793515800000, average=1677.0, maximum=1681.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793517600000, PM2.5 Change: 3.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793514600000, windowEnd=1793516400000, average=1676.8, maximum=1681.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793515200000, windowEnd=1793517000000, average=1677.3666666666668, maximum=1681.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793518200000, PM2.5 Change: -4.7
+Reading changes:3> Sensor 189233, Timestamp: 1793518800000, PM2.5 Change: -0.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793515800000, windowEnd=1793517600000, average=1675.5999999999997, maximum=1676.1}
+Reading changes:3> Sensor 189233, Timestamp: 1793519400000, PM2.5 Change: 1.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793516400000, windowEnd=1793518200000, average=1677.1666666666667, maximum=1679.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793520000000, PM2.5 Change: 0.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793517000000, windowEnd=1793518800000, average=1676.6666666666667, maximum=1679.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793520600000, PM2.5 Change: 1.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793517600000, windowEnd=1793519400000, average=1675.8999999999999, maximum=1679.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793521200000, PM2.5 Change: 4.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793518200000, windowEnd=1793520000000, average=1674.4666666666665, maximum=1675.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793521800000, PM2.5 Change: -8.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793518800000, windowEnd=1793520600000, average=1674.7333333333336, maximum=1675.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793522400000, PM2.5 Change: 2.2
+Reading changes:3> Sensor 189233, Timestamp: 1793523000000, PM2.5 Change: 33.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793519400000, windowEnd=1793521200000, average=1675.7333333333333, maximum=1676.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793520000000, windowEnd=1793521800000, average=1677.7333333333333, maximum=1681.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793523600000, PM2.5 Change: 56.8
+Reading changes:3> Sensor 189233, Timestamp: 1793524200000, PM2.5 Change: 4.7
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793520600000, windowEnd=1793522400000, average=1676.7666666666667, maximum=1681.0}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793521200000, windowEnd=1793523000000, average=1676.0666666666666, maximum=1681.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793524800000, PM2.5 Change: 1.6
+Reading changes:3> Sensor 189233, Timestamp: 1793525400000, PM2.5 Change: -3.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793521800000, windowEnd=1793523600000, average=1685.0333333333335, maximum=1707.9}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793522400000, windowEnd=1793524200000, average=1715.7666666666667, maximum=1764.7}
+Reading changes:3> Sensor 189233, Timestamp: 1793526000000, PM2.5 Change: -30.3
+Reading changes:3> Sensor 189233, Timestamp: 1793526600000, PM2.5 Change: -16.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793523000000, windowEnd=1793524800000, average=1747.3333333333333, maximum=1769.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793523600000, windowEnd=1793525400000, average=1768.3666666666668, maximum=1771.0}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793524200000, windowEnd=1793526000000, average=1769.3, maximum=1771.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793527200000, PM2.5 Change: -9.3
+Reading changes:3> Sensor 189233, Timestamp: 1793527800000, PM2.5 Change: -11.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793524800000, windowEnd=1793526600000, average=1758.5666666666666, maximum=1771.0}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793525400000, windowEnd=1793527200000, average=1741.8333333333333, maximum=1767.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793528400000, PM2.5 Change: 9.6
+Reading changes:3> Sensor 189233, Timestamp: 1793529000000, PM2.5 Change: -12.9
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793526000000, windowEnd=1793527800000, average=1723.1666666666667, maximum=1737.2}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793526600000, windowEnd=1793528400000, average=1710.8666666666668, maximum=1720.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793529600000, PM2.5 Change: 0.7
+Reading changes:3> Sensor 189233, Timestamp: 1793530200000, PM2.5 Change: -18.6
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793527200000, windowEnd=1793529000000, average=1707.2333333333336, maximum=1711.5}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793527800000, windowEnd=1793529600000, average=1702.3999999999999, maximum=1709.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793530800000, PM2.5 Change: -0.8
+Reading changes:3> Sensor 189233, Timestamp: 1793531400000, PM2.5 Change: -1.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793528400000, windowEnd=1793530200000, average=1701.5333333333335, maximum=1709.9}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793529000000, windowEnd=1793530800000, average=1691.2666666666664, maximum=1697.7}
+Reading changes:3> Sensor 189233, Timestamp: 1793532000000, PM2.5 Change: 0.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793529600000, windowEnd=1793531400000, average=1685.0333333333335, maximum=1697.7}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793530200000, windowEnd=1793532000000, average=1678.0666666666666, maximum=1679.1}
+Reading changes:3> Sensor 189233, Timestamp: 1793532600000, PM2.5 Change: 2.3
+Reading changes:3> Sensor 189233, Timestamp: 1793533200000, PM2.5 Change: 1.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793530800000, windowEnd=1793532600000, average=1677.3333333333333, maximum=1678.3}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793531400000, windowEnd=1793533200000, average=1677.6333333333332, maximum=1679.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793533800000, PM2.5 Change: 40.3
+Reading changes:3> Sensor 189233, Timestamp: 1793534400000, PM2.5 Change: -1.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793532000000, windowEnd=1793533800000, average=1678.8000000000002, maximum=1680.3}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793532600000, windowEnd=1793534400000, average=1693.3666666666668, maximum=1720.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793535000000, PM2.5 Change: -9.9
+Reading changes:3> Sensor 189233, Timestamp: 1793535600000, PM2.5 Change: -1.5
+Reading changes:3> Sensor 189233, Timestamp: 1793536200000, PM2.5 Change: -11.0
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793533200000, windowEnd=1793535000000, average=1706.7666666666664, maximum=1720.6}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793533800000, windowEnd=1793535600000, average=1716.5, maximum=1720.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793536800000, PM2.5 Change: 8.1
+Reading changes:3> Sensor 189233, Timestamp: 1793537400000, PM2.5 Change: -10.9
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793534400000, windowEnd=1793536200000, average=1712.3, maximum=1719.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793535000000, windowEnd=1793536800000, average=1704.8333333333333, maximum=1709.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793538000000, PM2.5 Change: 3.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793535600000, windowEnd=1793537400000, average=1703.3666666666668, maximum=1708.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793538600000, PM2.5 Change: -16.9
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793536200000, windowEnd=1793538000000, average=1698.7666666666667, maximum=1705.1}
+Reading changes:3> Sensor 189233, Timestamp: 1793539200000, PM2.5 Change: 0.3
+Reading changes:3> Sensor 189233, Timestamp: 1793539800000, PM2.5 Change: -3.7
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793536800000, windowEnd=1793538600000, average=1698.9000000000003, maximum=1705.1}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793537400000, windowEnd=1793539200000, average=1690.7, maximum=1697.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793540400000, PM2.5 Change: 2.9
+Reading changes:3> Sensor 189233, Timestamp: 1793541000000, PM2.5 Change: -1.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793538000000, windowEnd=1793539800000, average=1686.2333333333333, maximum=1697.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793538600000, windowEnd=1793540400000, average=1679.4666666666665, maximum=1680.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793541600000, PM2.5 Change: -0.3
+Reading changes:3> Sensor 189233, Timestamp: 1793542200000, PM2.5 Change: -0.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793539200000, windowEnd=1793541000000, average=1679.3, maximum=1680.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793539800000, windowEnd=1793541600000, average=1678.5333333333335, maximum=1680.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793542800000, PM2.5 Change: 0.9
+Reading changes:3> Sensor 189233, Timestamp: 1793543400000, PM2.5 Change: -0.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793540400000, windowEnd=1793542200000, average=1678.8999999999999, maximum=1680.0}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793541000000, windowEnd=1793542800000, average=1678.2666666666664, maximum=1678.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793544000000, PM2.5 Change: 1.1
+Reading changes:3> Sensor 189233, Timestamp: 1793544600000, PM2.5 Change: -1.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793541600000, windowEnd=1793543400000, average=1678.4333333333334, maximum=1679.0}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793542200000, windowEnd=1793544000000, average=1678.5333333333335, maximum=1679.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793545200000, PM2.5 Change: -1.9
+Reading changes:3> Sensor 189233, Timestamp: 1793545800000, PM2.5 Change: 0.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793542800000, windowEnd=1793544600000, average=1679.0333333333335, maximum=1679.6}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793543400000, windowEnd=1793545200000, average=1678.8333333333333, maximum=1679.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793546400000, PM2.5 Change: -0.1
+Reading changes:3> Sensor 189233, Timestamp: 1793547000000, PM2.5 Change: 1.3
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793544000000, windowEnd=1793545800000, average=1678.1666666666667, maximum=1679.6}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793544600000, windowEnd=1793546400000, average=1677.3999999999999, maximum=1678.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793547600000, PM2.5 Change: -0.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793545200000, windowEnd=1793547000000, average=1677.0, maximum=1677.3}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793545800000, windowEnd=1793547600000, average=1677.6666666666667, maximum=1678.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793548200000, PM2.5 Change: 0.2
+Reading changes:3> Sensor 189233, Timestamp: 1793548800000, PM2.5 Change: -0.2
+Reading changes:3> Sensor 189233, Timestamp: 1793549400000, PM2.5 Change: 1.9
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793546400000, windowEnd=1793548200000, average=1678.0333333333335, maximum=1678.5}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793547000000, windowEnd=1793548800000, average=1678.5, maximum=1678.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793550000000, PM2.5 Change: 0.3
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793547600000, windowEnd=1793549400000, average=1678.4666666666665, maximum=1678.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793550600000, PM2.5 Change: 0.7
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793548200000, windowEnd=1793550000000, average=1679.1000000000001, maximum=1680.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793551200000, PM2.5 Change: 0.1
+Reading changes:3> Sensor 189233, Timestamp: 1793551800000, PM2.5 Change: -0.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793548800000, windowEnd=1793550600000, average=1679.7666666666664, maximum=1680.6}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793549400000, windowEnd=1793551200000, average=1680.7333333333333, maximum=1681.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793552400000, PM2.5 Change: -0.5
+Reading changes:3> Sensor 189233, Timestamp: 1793553000000, PM2.5 Change: 6.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793550000000, windowEnd=1793551800000, average=1681.0999999999997, maximum=1681.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793550600000, windowEnd=1793552400000, average=1681.0999999999997, maximum=1681.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793553600000, PM2.5 Change: -0.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793551200000, windowEnd=1793553000000, average=1680.7, maximum=1681.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793554200000, PM2.5 Change: -9.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793551800000, windowEnd=1793553600000, average=1682.3333333333333, maximum=1686.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793554800000, PM2.5 Change: -0.3
+Reading changes:3> Sensor 189233, Timestamp: 1793555400000, PM2.5 Change: 0.3
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793552400000, windowEnd=1793554200000, average=1684.0999999999997, maximum=1686.3}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793553000000, windowEnd=1793554800000, average=1683.0, maximum=1686.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793556000000, PM2.5 Change: -1.4
+Reading changes:3> Sensor 189233, Timestamp: 1793556600000, PM2.5 Change: -0.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793553600000, windowEnd=1793555400000, average=1679.7333333333333, maximum=1685.9}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793554200000, windowEnd=1793556000000, average=1676.7, maximum=1676.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793557200000, PM2.5 Change: -0.3
+Reading changes:3> Sensor 189233, Timestamp: 1793557800000, PM2.5 Change: 0.6
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793554800000, windowEnd=1793556600000, average=1676.2333333333336, maximum=1676.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793555400000, windowEnd=1793557200000, average=1675.8333333333333, maximum=1676.8}
+Reading changes:3> Sensor 189233, Timestamp: 1793558400000, PM2.5 Change: -0.9
+Reading changes:3> Sensor 189233, Timestamp: 1793559000000, PM2.5 Change: -0.3
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793556000000, windowEnd=1793557800000, average=1675.2333333333333, maximum=1675.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793556600000, windowEnd=1793558400000, average=1675.3, maximum=1675.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793559600000, PM2.5 Change: 2.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793557200000, windowEnd=1793559000000, average=1675.1000000000001, maximum=1675.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793560200000, PM2.5 Change: 1.8
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793557800000, windowEnd=1793559600000, average=1674.9000000000003, maximum=1675.6}
+Reading changes:3> Sensor 189233, Timestamp: 1793560800000, PM2.5 Change: 0.6
+Reading changes:3> Sensor 189233, Timestamp: 1793561400000, PM2.5 Change: -0.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793558400000, windowEnd=1793560200000, average=1675.2, maximum=1676.5}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793559000000, windowEnd=1793560800000, average=1676.3999999999999, maximum=1678.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793562000000, PM2.5 Change: -1.1
+Reading changes:3> Sensor 189233, Timestamp: 1793562600000, PM2.5 Change: 0.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793559600000, windowEnd=1793561400000, average=1677.9000000000003, maximum=1678.9}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793560200000, windowEnd=1793562000000, average=1678.6333333333332, maximum=1678.9}
+Reading changes:3> Sensor 189233, Timestamp: 1793563200000, PM2.5 Change: 0.4
+Reading changes:3> Sensor 189233, Timestamp: 1793563800000, PM2.5 Change: -0.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793560800000, windowEnd=1793562600000, average=1678.4000000000003, maximum=1678.9}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793561400000, windowEnd=1793563200000, average=1678.0, maximum=1678.7}
+Reading changes:3> Sensor 189233, Timestamp: 1793564400000, PM2.5 Change: 0.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793562000000, windowEnd=1793563800000, average=1677.8, maximum=1678.1}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793562600000, windowEnd=1793564400000, average=1677.9000000000003, maximum=1678.1}
+Reading changes:3> Sensor 189233, Timestamp: 1793565000000, PM2.5 Change: 1.1
+Reading changes:3> Sensor 189233, Timestamp: 1793565600000, PM2.5 Change: -2.5
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793563200000, windowEnd=1793565000000, average=1678.1333333333332, maximum=1678.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793563800000, windowEnd=1793565600000, average=1678.6000000000001, maximum=1679.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793566200000, PM2.5 Change: 1.4
+Reading changes:3> Sensor 189233, Timestamp: 1793566800000, PM2.5 Change: 0.0
+Reading changes:3> Sensor 189233, Timestamp: 1793567400000, PM2.5 Change: -2.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793564400000, windowEnd=1793566200000, average=1678.3, maximum=1679.5}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793565000000, windowEnd=1793566800000, average=1678.3, maximum=1679.5}
+Reading changes:3> Sensor 189233, Timestamp: 1793568000000, PM2.5 Change: 0.3
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793565600000, windowEnd=1793567400000, average=1677.9333333333334, maximum=1678.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793566200000, windowEnd=1793568000000, average=1677.7, maximum=1678.4}
+Reading changes:3> Sensor 189233, Timestamp: 1793568600000, PM2.5 Change: 0.4
+Reading changes:3> Sensor 189233, Timestamp: 1793569200000, PM2.5 Change: 0.3
+Reading changes:3> Sensor 189233, Timestamp: 1793569800000, PM2.5 Change: -0.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793566800000, windowEnd=1793568600000, average=1677.0999999999997, maximum=1678.4}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793567400000, windowEnd=1793569200000, average=1676.6333333333332, maximum=1677.0}
+Reading changes:3> Sensor 189233, Timestamp: 1793570400000, PM2.5 Change: -1.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793568000000, windowEnd=1793569800000, average=1676.9666666666665, maximum=1677.3}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793568600000, windowEnd=1793570400000, average=1677.1333333333332, maximum=1677.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793571000000, PM2.5 Change: 0.5
+Reading changes:3> Sensor 189233, Timestamp: 1793571600000, PM2.5 Change: 0.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793569200000, windowEnd=1793571000000, average=1676.8, maximum=1677.3}
+Reading changes:3> Sensor 189233, Timestamp: 1793572200000, PM2.5 Change: 0.4
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793569800000, windowEnd=1793571600000, average=1676.5333333333335, maximum=1677.1}
+Reading changes:3> Sensor 189233, Timestamp: 1793572800000, PM2.5 Change: 0.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793570400000, windowEnd=1793572200000, average=1676.3999999999999, maximum=1676.7}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793571000000, windowEnd=1793572800000, average=1676.7666666666664, maximum=1677.1}
+Reading changes:3> Sensor 189233, Timestamp: 1793573400000, PM2.5 Change: -0.4
+Reading changes:3> Sensor 189233, Timestamp: 1793574000000, PM2.5 Change: 0.2
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793571600000, windowEnd=1793573400000, average=1677.0, maximum=1677.2}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793572200000, windowEnd=1793574000000, average=1677.0333333333335, maximum=1677.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793574600000, PM2.5 Change: 0.2
+Reading changes:3> Sensor 189233, Timestamp: 1793575200000, PM2.5 Change: 0.0
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793572800000, windowEnd=1793574600000, average=1677.0, maximum=1677.2}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793573400000, windowEnd=1793575200000, average=1677.0, maximum=1677.2}
+Reading changes:3> Sensor 189233, Timestamp: 1793575800000, PM2.5 Change: 0.0
+Reading changes:3> Sensor 189233, Timestamp: 1793576400000, PM2.5 Change: 0.5
+Reading changes:3> Sensor 189233, Timestamp: 1793577000000, PM2.5 Change: 1.1
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793574000000, windowEnd=1793575800000, average=1677.1333333333332, maximum=1677.2}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793574600000, windowEnd=1793576400000, average=1677.2, maximum=1677.2}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793575200000, windowEnd=1793577000000, average=1677.3666666666668, maximum=1677.7}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793575800000, windowEnd=1793577600000, average=1677.8999999999999, maximum=1678.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793576400000, windowEnd=1793578200000, average=1678.25, maximum=1678.8}
+Rolling Stats:3> ReadingStats{sensorId=189233, windowStart=1793577000000, windowEnd=1793578800000, average=1678.8, maximum=1678.8}
+
+Process finished with exit code 0

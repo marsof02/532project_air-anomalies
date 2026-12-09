@@ -1,3 +1,13 @@
+# Build the Java Flink job JAR
+FROM maven:3.9-eclipse-temurin-11 AS java-builder
+
+WORKDIR /app
+
+COPY java/pom.xml .
+COPY java/src ./src
+
+RUN mvn clean package -DskipTests
+
 # Flink 1.18 image with Python (PyFlink) and the Kafka connector pre-installed.
 FROM flink:1.18.1-scala_2.12-java11
 
@@ -22,5 +32,28 @@ RUN apt-get update -y && \
 # Kafka connector for Flink 1.18 (SQL/Table API "fat" jar; works for DataStream API too)
 ADD https://repo.maven.apache.org/maven2/org/apache/flink/flink-sql-connector-kafka/3.1.0-1.18/flink-sql-connector-kafka-3.1.0-1.18.jar /opt/flink/lib/
 RUN chmod 644 /opt/flink/lib/flink-sql-connector-kafka-3.1.0-1.18.jar
+
+# Copy the compiled JAR into the Flink image
+COPY --from=java-builder \
+         /app/target/airquality-0.1.jar \
+         /opt/flink/usrlib/airquality-0.1.jar
+
+# Maintain compatibility with the experiment runner
+RUN mkdir -p /opt/flink/java-jars && \
+    ln -s /opt/flink/usrlib/airquality-0.1.jar \
+          /opt/flink/java-jars/airquality-0.1.jar
+
+# Disable per-record output logging during Docker benchmarks
+RUN for config in /opt/flink/conf/log4j-console.properties /opt/flink/conf/log4j.properties; do \
+        if [ -f "$config" ]; then \
+            printf '\n%s\n' \
+                'logger.readingStats.name = pm25report.ReadingStatsSink' \
+                'logger.readingStats.level = OFF' \
+                'logger.readingChanges.name = pm25report.ReadingChangeSink' \
+                'logger.readingChanges.level = OFF' \
+                'logger.readingAnomalies.name = pm25report.ReadingAnomalySink' \
+                'logger.readingAnomalies.level = OFF' >> "$config"; \
+        fi; \
+    done
 
 WORKDIR /opt/flink
