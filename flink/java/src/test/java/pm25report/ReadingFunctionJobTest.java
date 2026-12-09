@@ -1,4 +1,4 @@
-package spendreport;
+package pm25report;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
