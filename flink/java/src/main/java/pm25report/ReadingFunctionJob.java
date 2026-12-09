@@ -22,7 +22,13 @@ public class ReadingFunctionJob {
 
         if (useKafka) {
             readings = ReadingKafkaSource.create(env)
-                    .map(ReadingParser::parseKafka)
+                    .<Reading>flatMap((json, out) -> {
+                        Reading reading = ReadingParser.parseKafka(json);
+
+                        if (reading != null) {
+                            out.collect(reading);
+                        }
+                    })
                     .returns(Reading.class)
                     .name("parse-kafka-readings");
         } else {
@@ -48,8 +54,7 @@ public class ReadingFunctionJob {
                 .process(new ReadingStatsFunction())
                 .name("rolling-stats");
         if (useKafka) {
-            stats.map(ReadingParser::statsToKafkaJson)
-                    .sinkTo(ReadingKafkaSink.create())
+            stats.sinkTo(ReadingKafkaSink.create())
                     .name("Kafka Statistics Output");
         }
 
