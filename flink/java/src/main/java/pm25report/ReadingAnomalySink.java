@@ -15,6 +15,6 @@ public class ReadingAnomalySink implements SinkFunction<ReadingStats> {
 
     @Override
     public void invoke(ReadingStats value, Context context) {
-        LOG.warn(value.toString());
+        LOG.warn("{}", value);
     }
 }

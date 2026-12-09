@@ -15,6 +15,6 @@ public class ReadingChangeSink implements SinkFunction<ReadingChange> {
 
     @Override
     public void invoke(ReadingChange value, Context context) {
-        LOG.info(value.toString());
+        LOG.info("{}", value);
     }
 }
